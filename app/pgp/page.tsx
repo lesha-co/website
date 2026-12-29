@@ -3,6 +3,7 @@ import MainLayout from "../main";
 import publicKeyBytes from "@/public/public.asc";
 import Link from "next/link";
 import { Contacts } from "../cv/Contacts";
+import { SelectAllTextarea } from "./SelectAllTextarea";
 
 const publicKey = new TextDecoder().decode(publicKeyBytes);
 export default async function Home() {
@@ -31,9 +32,10 @@ export default async function Home() {
               Key on keys.openpgp.org
             </Link>
           </p>
-          <pre className="whitespace-pre-wrap break-all text-sm ">
-            {publicKey}
-          </pre>
+          <SelectAllTextarea
+            value={publicKey}
+            className="w-full font-mono text-sm break-all resize-none bg-transparent outline-none"
+          />
         </div>
       }
     />
