@@ -73,6 +73,9 @@ export const Contacts: React.FC<{ className?: string }> = async ({
           in/{cv.personal.linkedin}
         </Link>
       </p>
+      <p>
+        <Link href={`/pgp`}>Public key</Link>
+      </p>
     </div>
   );
 };
