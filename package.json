@@ -4,7 +4,9 @@
   "private": true,
   "scripts": {
     "dev": "next dev --turbopack",
-    "predev": "tsx scripts/build-pdfs.ts",
+    "predev": "if [ -d ../2026-12-blog-kit ]; then npm run blog-kit:local; fi && tsx scripts/build-pdfs.ts",
+    "blog-kit:local": "rm -rf node_modules/blog-kit && npm install --no-save --install-links ../2026-12-blog-kit",
+    "blog-kit:remote": "npm install",
     "prebuild": "tsx scripts/build-pdfs.ts",
     "build": "next build",
     "start": "next start",
