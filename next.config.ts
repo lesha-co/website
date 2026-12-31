@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { withBlogKit } from "blog-kit/config";
 
 const nextConfig: NextConfig = {
   turbopack: {
@@ -33,4 +34,19 @@ const nextConfig: NextConfig = {
   },
 };
 
-export default nextConfig;
+// Generates app/blog/ from public/blog/<slug>/index.md on every `next dev` /
+// `next build` (or `npx blog-kit sync`). Plain data only.
+export default withBlogKit(
+  {
+    basePath: "blog",
+    baseUrl: "https://lesha.co",
+    siteName: "Blog",
+    description: "Thoughts, tutorials, and insights on web development",
+    locale: "en_US",
+    footerLinks: [
+      { href: "/blog", label: "All posts" },
+      { href: "/", label: "lesha.co" },
+    ],
+  },
+  nextConfig,
+);
